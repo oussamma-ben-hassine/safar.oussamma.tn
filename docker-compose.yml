@@ -1,0 +1,20 @@
+services:
+  safar:
+    build: .
+    container_name: safar-oussamma
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8108}:8108"
+    environment:
+      - PORT=8108
+      - OUSSAMMA_BASE_URL=${OUSSAMMA_BASE_URL:-https://oussamma.tn}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-oussama@oussamma.tn}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - JWT_SECRET=${JWT_SECRET:-change-me-safar-jwt-secret-key-min-32-chars}
+      - DATABASE_PATH=/app/data/safar.db
+      - FRONTEND_DIST=/app/frontend_dist
+    volumes:
+      - safar_data:/app/data
+
+volumes:
+  safar_data:
